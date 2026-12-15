@@ -1,7 +1,7 @@
 import { BrandLink } from "@/components/layout/brand-link"
 import { NavLinks } from "@/components/layout/nav-links"
 import { SignOutButton } from "@/components/layout/sign-out-button"
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader } from "@/components/ui/sidebar"
+import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader } from "@/components/ui/sidebar"
 import { roleLabel } from "@/lib/labels"
 import type { User } from "@/lib/types"
 
@@ -12,12 +12,8 @@ export function AppSidebar({ user }: { user: User }) {
         <BrandLink />
       </SidebarHeader>
 
-      <SidebarContent className="pt-2">
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <NavLinks />
-          </SidebarGroupContent>
-        </SidebarGroup>
+      <SidebarContent className="px-2 pt-4">
+        <NavLinks />
       </SidebarContent>
 
       <SidebarFooter className="gap-3 border-t border-sidebar-border p-3">

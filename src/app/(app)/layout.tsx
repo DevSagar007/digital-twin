@@ -3,7 +3,6 @@ import { AppSidebar } from "@/components/layout/app-sidebar"
 import { Providers } from "@/components/layout/providers"
 import { Prefetched } from "@/components/shared/prefetch"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
-import { TooltipProvider } from "@/components/ui/tooltip"
 import { healthQuery } from "@/lib/queries"
 import { createQueryClient } from "@/lib/query-client"
 import { getHealth, isFailureSimulatorEnabled } from "@/server/data/system"
@@ -20,15 +19,13 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <Providers key={user.id} user={user}>
       <Prefetched client={client}>
-        <TooltipProvider>
-          <SidebarProvider>
-            <AppSidebar user={user} />
-            <SidebarInset className="min-w-0">
-              <AppHeader showFailureSimulator={isFailureSimulatorEnabled()} />
-              <div className="mx-auto flex w-full max-w-413.25 flex-1 flex-col p-4 md:p-6 lg:p-8">{children}</div>
-            </SidebarInset>
-          </SidebarProvider>
-        </TooltipProvider>
+        <SidebarProvider>
+          <AppSidebar user={user} />
+          <SidebarInset className="min-w-0">
+            <AppHeader showFailureSimulator={isFailureSimulatorEnabled()} />
+            <div className="mx-auto flex w-full max-w-413.25 flex-1 flex-col p-4 md:p-6 lg:p-8">{children}</div>
+          </SidebarInset>
+        </SidebarProvider>
       </Prefetched>
     </Providers>
   )

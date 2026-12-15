@@ -10,7 +10,7 @@ import {
 
 /** One message per wrong field, for example { title: "Use at least 5 characters." } */
 export type FieldErrors = Record<string, string>
-export type ValidationResult<T> = { success: true; data: T } | { success: false; fieldErrors: FieldErrors }
+type ValidationResult<T> = { success: true; data: T } | { success: false; fieldErrors: FieldErrors }
 export type Validator<T> = (input: unknown) => ValidationResult<T>
 
 /** Returns a message when the value is wrong, and undefined when it is fine. */

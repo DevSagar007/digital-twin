@@ -21,7 +21,7 @@ const tones: Record<Tone, { icon: LucideIcon; className: string }> = {
 export function StatusBadge({ label, tone, className }: { label: string; tone: Tone; className?: string }) {
   const { icon: Icon, className: toneClass } = tones[tone]
   return (
-    <Badge className={cn("h-6 gap-1.5 rounded-md transition-none", toneClass, className)}>
+    <Badge className={cn(toneClass, className)}>
       <Icon aria-hidden="true" />
       {label}
     </Badge>
