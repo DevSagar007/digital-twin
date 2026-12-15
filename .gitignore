@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+vendor/
+venv/
+
+# Build outputs and compiled files
+dist/
+build/
+*.exe
+*.class
+*.pyc
+
+# Environment variables and secrets
+.env
+.env.local
+*.pem
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+temp/
+*.tmp
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# IDE and Editor settings
+.vscode/
+.idea/
+*.swp
+
+# Exception: ignore all .log files EXCEPT important.log
+!important.log
+
+# Next.js
+.next/
+out/
+*.tsbuildinfo
+
+# Docs
+docs
