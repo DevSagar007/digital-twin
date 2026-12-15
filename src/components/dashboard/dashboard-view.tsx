@@ -3,7 +3,7 @@
 import Link from "next/link"
 
 import { SystemStatus } from "@/components/dashboard/system-status"
-import { SummaryStrip } from "@/components/dashboard/summary-strip"
+import { SummaryCards } from "@/components/dashboard/summary-cards"
 import { IncidentRows } from "@/components/incidents/incident-rows"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
@@ -34,7 +34,7 @@ export function DashboardView() {
         actions={<Link href="/incidents/new" className={buttonVariants()}>Report incident</Link>}
       />
 
-      <SummaryStrip testbeds={testbeds.data} incidents={incidents.data} />
+      <SummaryCards testbeds={testbeds.data} incidents={incidents.data} />
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Panel title="Testbeds" action={<PanelLink href="/testbeds">View all testbeds</PanelLink>}>
