@@ -35,7 +35,7 @@ export function AccountPicker({ accounts }: { accounts: User[] }) {
   return (
     <div className="flex flex-col gap-3">
       {error && <Notice tone="error" title="Could not sign in"><p>{error}</p></Notice>}
-      <ul className="divide-y overflow-hidden rounded-lg border bg-card">
+      <ul className="divide-y overflow-hidden rounded-lg border bg-card shadow-card">
         {accounts.map((account) => (
           <li key={account.id}>
             <button

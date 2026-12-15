@@ -7,6 +7,7 @@ import { SummaryStrip } from "@/components/dashboard/summary-strip"
 import { IncidentRows } from "@/components/incidents/incident-rows"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
+import { Panel } from "@/components/shared/panel"
 import { QueryState } from "@/components/shared/query-state"
 import { TestbedRows } from "@/components/testbeds/testbed-rows"
 import { buttonVariants } from "@/components/ui/button"
@@ -36,7 +37,7 @@ export function DashboardView() {
       <SummaryStrip testbeds={testbeds.data} incidents={incidents.data} />
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <Section title="Testbeds" href="/testbeds" linkLabel="View all testbeds">
+        <Panel title="Testbeds" action={<PanelLink href="/testbeds">View all testbeds</PanelLink>}>
           <QueryState query={testbeds} what="testbeds">
             {(data) =>
               data.length ? (
@@ -46,10 +47,10 @@ export function DashboardView() {
               )
             }
           </QueryState>
-        </Section>
+        </Panel>
 
         <div className="flex flex-col gap-6">
-          <Section title="Recent incidents" href="/incidents" linkLabel="View all incidents">
+          <Panel title="Recent incidents" action={<PanelLink href="/incidents">View all incidents</PanelLink>}>
             <QueryState query={incidents} what="incidents">
               {(data) =>
                 data.length ? (
@@ -59,7 +60,7 @@ export function DashboardView() {
                 )
               }
             </QueryState>
-          </Section>
+          </Panel>
           <SystemStatus />
         </div>
       </div>
@@ -67,14 +68,6 @@ export function DashboardView() {
   )
 }
 
-function Section({ title, href, linkLabel, children }: { title: string; href: string; linkLabel: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3">
-      <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-base font-semibold">{title}</h2>
-        <Link href={href} className="text-sm font-medium text-primary underline-offset-4 hover:underline">{linkLabel}</Link>
-      </div>
-      {children}
-    </section>
-  )
+function PanelLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <Link href={href} className="text-sm font-medium text-primary underline-offset-4 hover:underline">{children}</Link>
 }

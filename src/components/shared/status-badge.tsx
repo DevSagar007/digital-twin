@@ -4,20 +4,24 @@ import { Badge } from "@/components/ui/badge"
 import type { Tone } from "@/lib/labels"
 import { cn } from "@/lib/utils"
 
+/**
+ * The loudness follows the urgency: good is quiet, critical is a solid block.
+ * A list with one problem in it then shows that problem first.
+ */
 const tones: Record<Tone, { icon: LucideIcon; className: string }> = {
-  good: { icon: CircleCheck, className: "bg-emerald-50 text-emerald-800 ring-emerald-600/20" },
-  warning: { icon: TriangleAlert, className: "bg-amber-50 text-amber-900 ring-amber-600/25" },
-  serious: { icon: TriangleAlert, className: "bg-orange-100 text-orange-900 ring-orange-600/25" },
-  critical: { icon: OctagonAlert, className: "bg-red-50 text-red-800 ring-red-600/20" },
-  info: { icon: Info, className: "bg-blue-50 text-blue-800 ring-blue-600/20" },
-  neutral: { icon: CircleDot, className: "bg-slate-100 text-slate-700 ring-slate-500/20" },
+  good: { icon: CircleCheck, className: "border-border bg-card text-foreground [&>svg]:text-good" },
+  info: { icon: Info, className: "border-info-line bg-info-soft text-info" },
+  neutral: { icon: CircleDot, className: "border-neutral-line bg-neutral-soft text-neutral" },
+  warning: { icon: TriangleAlert, className: "border-warning-line bg-warning-soft text-warning" },
+  serious: { icon: TriangleAlert, className: "border-serious-line bg-serious-soft text-serious" },
+  critical: { icon: OctagonAlert, className: "border-critical bg-critical text-primary-foreground" },
 }
 
 /** Status is always icon + text + colour, never colour alone. */
 export function StatusBadge({ label, tone, className }: { label: string; tone: Tone; className?: string }) {
   const { icon: Icon, className: toneClass } = tones[tone]
   return (
-    <Badge className={cn("rounded-md ring-1 ring-inset", toneClass, className)}>
+    <Badge className={cn("h-6 gap-1.5 rounded-md transition-none", toneClass, className)}>
       <Icon aria-hidden="true" />
       {label}
     </Badge>

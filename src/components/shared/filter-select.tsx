@@ -17,7 +17,7 @@ export function FilterSelect<T extends string>({
       aria-label={label}
       value={value}
       onChange={(event) => onChange(event.target.value as T | "all")}
-      className="w-full bg-card sm:w-auto"
+      className="w-full sm:w-auto"
     >
       <NativeSelectOption value="all">{label}: all</NativeSelectOption>
       {options.map((option) => (

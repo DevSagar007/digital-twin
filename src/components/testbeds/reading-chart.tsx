@@ -27,8 +27,8 @@ export function ReadingChart({ reading, isLive }: { reading: Reading; isLive: bo
     <figure className="flex min-w-0 flex-col gap-3">
       <figcaption className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-sm text-muted-foreground">{isLive ? label : `${label}, last known`}</p>
-          <p className={cn("text-2xl font-semibold tabular-nums", !isLive && "text-muted-foreground italic")}>
+          <p className="text-sm font-medium text-muted-foreground">{isLive ? label : `${label}, last known`}</p>
+          <p className={cn("text-2xl font-semibold tracking-tight tabular-nums", !isLive && "text-muted-foreground italic")}>
             {value.toFixed(1)} <span className="text-base font-normal">{unit}</span>
           </p>
         </div>
@@ -53,23 +53,28 @@ export function ReadingChart({ reading, isLive }: { reading: Reading; isLive: bo
             <YAxis
               domain={[bottom - padding, top + padding]}
               tickCount={4}
-              tickFormatter={(tick: number) => tick.toFixed(limit < 10 && limit > 0 ? 1 : 0)}
+              tickFormatter={(tick: number) => tick.toFixed(top - bottom < 10 ? 1 : 0)}
               tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
               tickLine={false}
               axisLine={false}
-              width={36}
+              width={40}
             />
             <Tooltip
               formatter={(point) => [`${Number(point).toFixed(1)} ${unit}`, label]}
               labelFormatter={(at) => formatClock(Number(at))}
-              contentStyle={{ borderRadius: 8, borderColor: "var(--border)", fontSize: 13 }}
+              contentStyle={{ borderRadius: 6, borderColor: "var(--border)", boxShadow: "var(--card-shadow)", fontSize: 13 }}
               itemStyle={{ color: "var(--foreground)" }}
             />
-            <ReferenceLine y={limit} stroke="#d13438" strokeWidth={1} />
+            <ReferenceLine
+              y={limit}
+              stroke="var(--chart-limit)"
+              strokeWidth={1.5}
+              label={{ value: `Limit ${limit}`, position: "insideBottomRight", fontSize: 12, fontWeight: 500, fill: "var(--chart-limit)" }}
+            />
             <Line
               dataKey="value"
               type="linear"
-              stroke={isLive ? "#257de0" : "#8b92a5"}
+              stroke={isLive ? "var(--chart-line)" : "var(--chart-stale)"}
               strokeWidth={2}
               strokeDasharray={isLive ? undefined : "5 4"}
               dot={false}

@@ -25,7 +25,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             <AppSidebar user={user} />
             <SidebarInset className="min-w-0">
               <AppHeader showFailureSimulator={isFailureSimulatorEnabled()} />
-              <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 md:p-6">{children}</div>
+              <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col p-4 md:p-6 lg:p-8">{children}</div>
             </SidebarInset>
           </SidebarProvider>
         </TooltipProvider>

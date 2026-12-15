@@ -18,8 +18,8 @@ export const deviceStatus: Labels<Device["status"]> = {
 }
 
 export const incidentStatus: Labels<Incident["status"]> = {
-  open: { label: "Open", tone: "warning" },
-  in_review: { label: "In review", tone: "info" },
+  open: { label: "Open", tone: "info" },
+  in_review: { label: "In review", tone: "neutral" },
   resolved: { label: "Resolved", tone: "good" },
 }
 

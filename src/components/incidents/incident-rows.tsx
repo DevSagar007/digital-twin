@@ -17,19 +17,19 @@ export function IncidentRows({ incidents, compact = false, highlightId }: { inci
 
   return (
     <>
-      <ul className="divide-y overflow-hidden rounded-lg border bg-card">
+      <ul className="@container divide-y">
         {incidents.map((incident) => (
           <li key={incident.id}>
             <button
               type="button"
               onClick={() => setOpenId(incident.id)}
               className={cn(
-                "flex w-full flex-col gap-2 p-4 text-left outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-                !compact && "md:flex-row md:items-center md:gap-6",
-                incident.id === highlightId && "bg-emerald-50"
+                "flex w-full flex-col gap-2.5 px-4 py-3.5 text-left outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-5",
+                !compact && "@2xl:flex-row @2xl:items-center @2xl:gap-6",
+                incident.id === highlightId && "bg-good-soft"
               )}
             >
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="font-medium">{incident.title}</span>
                 <span className="text-sm text-muted-foreground">
                   <span className="font-mono">{incident.id}</span>, {incident.testbedName}
@@ -41,7 +41,7 @@ export function IncidentRows({ incidents, compact = false, highlightId }: { inci
                   </span>
                 )}
               </span>
-              <span className={cn("flex flex-wrap gap-2", !compact && "md:w-48 md:justify-end")}>
+              <span className={cn("flex flex-wrap gap-2", !compact && "@2xl:grid @2xl:w-52 @2xl:grid-cols-2")}>
                 <StatusBadge {...severity[incident.severity]} />
                 <StatusBadge {...incidentStatus[incident.status]} />
               </span>

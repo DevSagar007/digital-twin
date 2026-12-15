@@ -6,6 +6,7 @@ import Link from "next/link"
 import { IncidentRows } from "@/components/incidents/incident-rows"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
+import { Panel } from "@/components/shared/panel"
 import { QueryState } from "@/components/shared/query-state"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { TelemetryPanel } from "@/components/testbeds/telemetry-panel"
@@ -56,8 +57,7 @@ export function TestbedDetailView({ id, engineers }: { id: string; engineers: Us
         )}
       </QueryState>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="text-base font-semibold">Incidents for this testbed</h2>
+      <Panel title="Incidents for this testbed">
         <QueryState query={incidents} what="incidents">
           {(data) => {
             const own = data.filter((incident) => incident.testbedId === id)
@@ -68,7 +68,7 @@ export function TestbedDetailView({ id, engineers }: { id: string; engineers: Us
             )
           }}
         </QueryState>
-      </section>
+      </Panel>
     </div>
   )
 }

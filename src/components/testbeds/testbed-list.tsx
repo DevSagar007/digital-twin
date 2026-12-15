@@ -3,6 +3,7 @@
 import { EmptyState } from "@/components/shared/empty-state"
 import { FilterSelect } from "@/components/shared/filter-select"
 import { PageHeader } from "@/components/shared/page-header"
+import { Panel } from "@/components/shared/panel"
 import { QueryState } from "@/components/shared/query-state"
 import { SearchInput } from "@/components/shared/search-input"
 import { TestbedFormDialog } from "@/components/testbeds/testbed-form-dialog"
@@ -64,7 +65,9 @@ export function TestbedList({ engineers }: { engineers: User[] }) {
               <p aria-live="polite" className="text-sm text-muted-foreground">
                 Showing {visible.length} of {data.length}
               </p>
-              <TestbedRows testbeds={visible} detailed />
+              <Panel>
+                <TestbedRows testbeds={visible} detailed />
+              </Panel>
             </div>
           )
         }}

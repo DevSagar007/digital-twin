@@ -57,13 +57,13 @@ export function IncidentForm({ testbeds, testbedId }: { testbeds: Testbed[]; tes
       onChange={handleChange}
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-lg border bg-card p-5 sm:p-6"
+      className="flex flex-col gap-6 rounded-lg border bg-card p-4 shadow-card sm:p-6"
     >
       <IncidentFields testbeds={testbeds} startValues={startValues} errors={errors} />
 
       {error && <SubmitError error={error} onSubmitAsNew={submitAsNew} onDiscard={discard} />}
 
-      <div className="flex flex-wrap justify-end gap-2">
+      <div className="flex flex-wrap justify-end gap-2 border-t pt-5">
         <Link href="/incidents" className={buttonVariants({ variant: "outline" })}>Cancel</Link>
         <Button type="submit" disabled={isBusy}>{isBusy ? "Sending…" : "Send report"}</Button>
       </div>

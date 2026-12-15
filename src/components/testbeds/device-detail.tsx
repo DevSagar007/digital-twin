@@ -1,3 +1,4 @@
+import { Panel } from "@/components/shared/panel"
 import { LoadingRows } from "@/components/shared/query-state"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { ReadingChart } from "@/components/testbeds/reading-chart"
@@ -12,24 +13,21 @@ type Props = { device: Device; readings: DeviceReadings | null; hasFailed: boole
 /** Name, age and charts of the selected device. */
 export function DeviceDetail({ device, readings, hasFailed }: Props) {
   return (
-    <div className="flex flex-col gap-5 rounded-lg border bg-card p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold">{device.name}</h3>
-        {readings && <ReadingAge {...readings} />}
-      </div>
-
+    <Panel title={device.name} headingLevel={3} action={readings && <ReadingAge {...readings} />}>
       {readings ? (
-        <div className="grid gap-6 xl:grid-cols-2">
-          {readings.readings.map((reading) => (
-            <ReadingChart key={reading.metric} reading={reading} isLive={readings.isLive} />
-          ))}
+        <div className="@container p-4 sm:p-5">
+          <div className="grid gap-x-8 gap-y-7 @2xl:grid-cols-2">
+            {readings.readings.map((reading) => (
+              <ReadingChart key={reading.metric} reading={reading} isLive={readings.isLive} />
+            ))}
+          </div>
         </div>
       ) : hasFailed ? (
-        <p className="text-sm text-muted-foreground">Readings will appear here when telemetry is back.</p>
+        <p className="p-4 text-sm text-muted-foreground sm:p-5">Readings will appear here when telemetry is back.</p>
       ) : (
         <LoadingRows label="Loading telemetry" />
       )}
-    </div>
+    </Panel>
   )
 }
 

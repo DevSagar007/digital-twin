@@ -82,7 +82,7 @@ export function TestbedForm({ engineers, testbed, onSaved }: Props) {
         <Notice tone="error" title="The testbed was not saved"><p>{errorMessage(mutation.error)}</p></Notice>
       )}
 
-      <DialogFooter>
+      <DialogFooter className="border-t pt-5">
         <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
         <Button type="submit" disabled={mutation.isPending}>{mutation.isPending ? "Saving…" : "Save testbed"}</Button>
       </DialogFooter>

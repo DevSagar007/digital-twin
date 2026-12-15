@@ -13,7 +13,7 @@ type Props = {
 
 export function DeviceList({ devices, selectedId, getReadings, onSelect }: Props) {
   return (
-    <ul className="divide-y overflow-hidden rounded-lg border bg-card">
+    <ul className="divide-y overflow-hidden rounded-lg border bg-card shadow-card">
       {devices.map((device) => (
         <li key={device.id}>
           <button
@@ -21,7 +21,7 @@ export function DeviceList({ devices, selectedId, getReadings, onSelect }: Props
             aria-pressed={device.id === selectedId}
             onClick={() => onSelect(device.id)}
             className={cn(
-              "flex w-full flex-col gap-2 border-l-4 border-transparent p-4 text-left outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+              "flex w-full flex-col gap-1.5 border-l-3 border-transparent px-4 py-3 text-left outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
               device.id === selectedId && "border-primary bg-accent"
             )}
           >
@@ -45,7 +45,7 @@ function MainValue({ readings }: { readings: DeviceReadings | null }) {
   const main = readings?.readings[0]
   if (!readings || !main) return null
   return (
-    <span className={cn("font-mono tabular-nums", readings.isLive ? "text-foreground" : "italic")}>
+    <span className={cn("font-mono font-medium tabular-nums", readings.isLive ? "text-foreground" : "font-normal italic")}>
       {readings.isLive ? "" : "was "}{main.value.toFixed(1)} {main.unit}
     </span>
   )

@@ -22,6 +22,8 @@ export function NavLinks() {
         {navItems.map((item) => (
           <SidebarMenuItem key={item.url}>
             <SidebarMenuButton
+              // The bar marks the current page without relying on the background colour.
+              className="h-9 gap-3 px-3 data-active:shadow-[inset_3px_0_0_var(--sidebar-primary)] data-active:[&>svg]:text-sidebar-primary"
               isActive={pathname.startsWith(item.url)}
               render={<Link href={item.url} onClick={() => setOpenMobile(false)} />}
             >

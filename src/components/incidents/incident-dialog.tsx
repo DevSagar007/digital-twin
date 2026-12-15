@@ -16,7 +16,7 @@ export function IncidentDialog({ incident, onClose }: { incident?: Incident; onC
       {incident && (
         <DialogContent className="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="pr-8 text-base leading-snug">{incident.title}</DialogTitle>
+            <DialogTitle className="pr-8">{incident.title}</DialogTitle>
             <DialogDescription>
               {incident.id}, {incident.testbedName}. Reported by {incident.reportedBy.name} on {formatDateTime(incident.createdAt)}.
             </DialogDescription>
@@ -31,8 +31,8 @@ export function IncidentDialog({ incident, onClose }: { incident?: Incident; onC
             <ReviewForm key={incident.id} incident={incident} onSaved={onClose} />
           ) : (
             incident.reviewNote && (
-              <div className="rounded-md bg-muted p-3">
-                <p className="font-medium">Administrator note</p>
+              <div className="rounded-md border bg-muted p-3">
+                <p className="font-semibold">Administrator note</p>
                 <p className="break-words whitespace-pre-wrap">{incident.reviewNote}</p>
               </div>
             )

@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/shared/empty-state"
 import { FilterSelect } from "@/components/shared/filter-select"
 import { Notice } from "@/components/shared/notice"
 import { PageHeader } from "@/components/shared/page-header"
+import { Panel } from "@/components/shared/panel"
 import { QueryState } from "@/components/shared/query-state"
 import { SearchInput } from "@/components/shared/search-input"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -39,7 +40,7 @@ export function IncidentsView({ createdId }: { createdId?: string }) {
         </Notice>
       )}
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
         <SearchInput
           label="Search title, number or testbed"
           value={filters.search}
@@ -76,7 +77,9 @@ export function IncidentsView({ createdId }: { createdId?: string }) {
           return (
             <div className="flex flex-col gap-3">
               <p aria-live="polite" className="text-sm text-muted-foreground">Showing {visible.length} of {data.length}</p>
-              <IncidentRows incidents={visible} highlightId={created?.id} />
+              <Panel>
+                <IncidentRows incidents={visible} highlightId={created?.id} />
+              </Panel>
             </div>
           )
         }}

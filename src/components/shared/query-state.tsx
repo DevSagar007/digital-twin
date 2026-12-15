@@ -56,10 +56,10 @@ export function QueryState<T>({
 
 export function LoadingRows({ label }: { label: string }) {
   return (
-    <div role="status" aria-label={label} className="flex flex-col gap-3">
-      <Skeleton className="h-24 w-full" />
-      <Skeleton className="h-24 w-full" />
-      <Skeleton className="h-24 w-full" />
+    <div role="status" aria-label={label} className="flex flex-col gap-3 in-data-[slot=panel]:p-4">
+      <Skeleton className="h-16 w-full" />
+      <Skeleton className="h-16 w-full" />
+      <Skeleton className="h-16 w-full" />
     </div>
   )
 }
