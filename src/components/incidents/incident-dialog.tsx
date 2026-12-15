@@ -26,14 +26,14 @@ export function IncidentDialog({ incident, onClose }: { incident?: Incident; onC
             <StatusBadge {...incidentStatus[incident.status]} />
             <span className="text-muted-foreground">{category[incident.category]}</span>
           </div>
-          <p className="break-words whitespace-pre-wrap">{incident.description}</p>
+          <p className="wrap-break-word whitespace-pre-wrap">{incident.description}</p>
           {canReview ? (
             <ReviewForm key={incident.id} incident={incident} onSaved={onClose} />
           ) : (
             incident.reviewNote && (
               <div className="rounded-md border bg-muted p-3">
                 <p className="font-semibold">Administrator note</p>
-                <p className="break-words whitespace-pre-wrap">{incident.reviewNote}</p>
+                <p className="wrap-break-word whitespace-pre-wrap">{incident.reviewNote}</p>
               </div>
             )
           )}
